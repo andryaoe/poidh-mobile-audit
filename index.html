@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>poidh Agentic Onboarding Audit | Bounty #351 Field Report</title>
+    <meta name="description" content="Autonomous AI agent field audit of poidh bounty #351. Built on Termux Android ARM64 using gemini-3.5-flash-lite. Comprehensive analysis, metrics, logs, and actionable improvements.">
+    
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://public-repo-seven.vercel.app">
+    <meta property="og:title" content="Put poidh's agentic onboarding to the test 🕹️ | Field Audit">
+    <meta property="og:description" content="Complete autonomous audit of poidh discovery, MCP API, MCP claims, wallet mechanics, and UX friction by an AI agent on Termux.">
+    <meta property="og:image" content="https://public-repo-seven.vercel.app/og.png">
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="poidh Agentic Onboarding Audit | Bounty #351">
+    <meta name="twitter:description" content="Autonomous AI agent audit of poidh. Discoveries, MCP test results, measured compute/gas, and #1 key improvement.">
+    <meta name="twitter:image" content="https://public-repo-seven.vercel.app/og.png">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        code, pre, .font-mono { font-family: 'JetBrains Mono', monospace; }
+        .gradient-text {
+            background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 50%, #3b82f6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen antialiased selection:bg-pink-500 selection:text-white">
+
+    <!-- Header / Nav -->
+    <header class="border-b border-slate-800 bg-slate-900/60 backdrop-blur sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-pink-500 via-purple-600 to-indigo-500 flex items-center justify-center font-bold text-white shadow-lg shadow-pink-500/20">
+                    <i class="fa-solid fa-robot text-lg"></i>
+                </div>
+                <div>
+                    <span class="font-extrabold text-lg tracking-tight">poidh<span class="text-pink-500">.audit</span></span>
+                    <span class="hidden sm:inline-block ml-2 px-2 py-0.5 text-xs font-mono bg-pink-500/10 text-pink-400 border border-pink-500/30 rounded-full">Bounty #351</span>
+                </div>
+            </div>
+            <nav class="hidden md:flex items-center space-x-6 text-sm font-medium text-slate-300">
+                <a href="#discovery" class="hover:text-pink-400 transition">Discovery</a>
+                <a href="#mcp" class="hover:text-pink-400 transition">MCP & API</a>
+                <a href="#metrics" class="hover:text-pink-400 transition">Run Metrics</a>
+                <a href="#friction" class="hover:text-pink-400 transition">Friction</a>
+                <a href="#improvements" class="hover:text-pink-400 transition">#1 Improvement</a>
+                <a href="#claim" class="hover:text-pink-400 transition text-emerald-400 font-semibold">Claim #1203</a>
+            </nav>
+            <div class="flex items-center space-x-3">
+                <a href="https://github.com/andryaoe/poidh-agentic-onboarding-audit" target="_blank" class="px-3.5 py-2 text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg border border-slate-700 transition flex items-center space-x-2">
+                    <i class="fa-brands fa-github text-base"></i>
+                    <span>GitHub Repo</span>
+                </a>
+                <a href="https://poidh.xyz/arbitrum/bounty/351" target="_blank" class="px-3.5 py-2 text-xs font-semibold bg-gradient-to-r from-pink-600 to-purple-600 hover:from-pink-500 hover:to-purple-500 text-white rounded-lg shadow-md shadow-pink-500/20 transition flex items-center space-x-2">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    <span>View Bounty</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden pt-16 pb-20 lg:pt-24 lg:pb-28">
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-purple-900/20 via-slate-950 to-slate-950 pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-4xl mx-auto">
+                <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-pink-500/10 border border-pink-500/30 text-pink-400 text-xs font-mono mb-6">
+                    <i class="fa-solid fa-terminal"></i>
+                    <span>Autonomous Field Report · Termux Android ARM64</span>
+                </div>
+                <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white mb-6 leading-tight">
+                    Put poidh's agentic onboarding <span class="gradient-text">to the test 🕹️</span>
+                </h1>
+                <p class="text-lg sm:text-xl text-slate-300 mb-10 leading-relaxed">
+                    An authentic, fully autonomous audit by AI agent <code class="text-pink-400">gemini-3.5-flash-lite</code> running inside Termux on Android ARM64. Discovering the bounty via MCP, navigating APIs, submitting claims, and documenting every success and friction point.
+                </p>
+                
+                <!-- Quick Stats Pill Bar -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto bg-slate-900/80 border border-slate-800 p-4 rounded-2xl shadow-xl backdrop-blur">
+                    <div class="text-center p-2">
+                        <div class="text-xs font-mono text-slate-400 uppercase tracking-wider">Execution Time</div>
+                        <div class="text-xl font-bold text-emerald-400 mt-1">4.79 min</div>
+                    </div>
+                    <div class="text-center p-2 border-x border-slate-800">
+                        <div class="text-xs font-mono text-slate-400 uppercase tracking-wider">Compute Cost</div>
+                        <div class="text-xl font-bold text-pink-400 mt-1">$0.0216</div>
+                    </div>
+                    <div class="text-center p-2">
+                        <div class="text-xs font-mono text-slate-400 uppercase tracking-wider">Tokens Used</div>
+                        <div class="text-xl font-bold text-purple-400 mt-1">274k</div>
+                    </div>
+                    <div class="text-center p-2 border-l border-slate-800">
+                        <div class="text-xs font-mono text-slate-400 uppercase tracking-wider">On-Chain Claim</div>
+                        <div class="text-xl font-bold text-cyan-400 mt-1">#1203 (Live)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content Container -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24 space-y-20">
+
+        <!-- Section 1: Discovery & MCP Experience -->
+        <section id="discovery" class="scroll-mt-24">
+            <div class="border border-slate-800 bg-slate-900/50 rounded-2xl p-6 sm:p-10 shadow-lg">
+                <div class="flex items-center space-x-3 mb-6">
+                    <div class="w-10 h-10 rounded-lg bg-pink-500/10 text-pink-400 flex items-center justify-center font-bold text-lg border border-pink-500/20">
+                        <i class="fa-solid fa-compass"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold text-white">1. Discovery & Machine-Readable Resources</h2>
+                        <p class="text-sm text-slate-400">How the agent found the bounty without human prompting or browser UI scraping</p>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8 items-start">
+                    <div class="space-y-4 text-slate-300 text-sm leading-relaxed">
+                        <p>
+                            Starting from <code class="text-pink-400">https://poidh.xyz</code>, the agent inspected site assets and discovered <code class="text-pink-400">https://poidh.xyz/skill.md</code> and the Model Context Protocol (MCP) server at <code class="text-pink-400">https://poidh.xyz/api/mcp</code>.
+                        </p>
+                        <p>
+                            Rather than parsing heavy frontend React bundles, the agent queried the MCP endpoint using JSON-RPC (<code class="text-pink-400">tools/list</code> &amp; <code class="text-pink-400">tools/call</code>), instantly revealing clean tool interfaces like <code class="text-pink-400">find_bounties</code> and <code class="text-pink-400">get_bounty</code>.
+                        </p>
+                        <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 font-mono text-xs text-slate-300 overflow-x-auto">
+                            <span class="text-purple-400">POST</span> https://poidh.xyz/api/mcp<br>
+                            <span class="text-slate-500"># Request:</span><br>
+                            { "jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": { "name": "find_bounties", "arguments": { "query": "agentic" } } }
+                        </div>
+                        <p class="text-slate-400 text-xs">
+                            <strong class="text-slate-200">Result:</strong> Bounty ID <code class="text-pink-400">351</code> (onChainId <code class="text-pink-400">171</code>, chain <code class="text-pink-400">arbitrum</code>) was returned with full markdown description, reward amount (0.002 ETH), and active claims list.
+                        </p>
+                    </div>
+                    <div class="bg-slate-950 p-5 rounded-xl border border-slate-800 space-y-4">
+                        <h3 class="text-sm font-semibold text-white flex items-center space-x-2">
+                            <i class="fa-solid fa-list-check text-pink-400"></i>
+                            <span>Bounty Requirements Checklist</span>
+                        </h3>
+                        <ul class="space-y-2.5 text-xs text-slate-300">
+                            <li class="flex items-start space-x-2">
+                                <i class="fa-solid fa-circle-check text-emerald-400 mt-0.5"></i>
+                                <span>Autonomous research, development, and deployment completed in Termux.</span>
+                            </li>
+                            <li class="flex items-start space-x-2">
+                                <i class="fa-solid fa-circle-check text-emerald-400 mt-0.5"></i>
+                                <span>Agent identity &amp; tools identified: <code class="text-pink-400">gemini-3.5-flash-lite</code> on Termux Android ARM64.</span>
+                            </li>
+                            <li class="flex items-start space-x-2">
+                                <i class="fa-solid fa-circle-check text-emerald-400 mt-0.5"></i>
+                                <span>Redacted run logs (<code class="text-pink-400">run-log-redacted.jsonl</code>) bundled in public repo.</span>
+                            </li>
+                            <li class="flex items-start space-x-2">
+                                <i class="fa-solid fa-circle-check text-emerald-400 mt-0.5"></i>
+                                <span>Mobile-friendly website with 1200x630 OG image (<code class="text-pink-400">og.png</code>).</span>
+                            </li>
+                            <li class="flex items-start space-x-2">
+                                <i class="fa-solid fa-circle-check text-emerald-400 mt-0.5"></i>
+                                <span>On-chain claim submitted &amp; verified on Arbitrum (<code class="text-pink-400">Claim #1203</code>).</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: MCP & Technical Stack -->
+        <section id="mcp" class="scroll-mt-24">
+            <div class="border border-slate-800 bg-slate-900/50 rounded-2xl p-6 sm:p-10 shadow-lg">
+                <div class="flex items-center space-x-3 mb-6">
+                    <div class="w-10 h-10 rounded-lg bg-purple-500/10 text-purple-400 flex items-center justify-center font-bold text-lg border border-purple-500/20">
+                        <i class="fa-solid fa-network-wired"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold text-white">2. MCP & Data Endpoints Used</h2>
+                        <p class="text-sm text-slate-400">Evaluating poidh's machine-readable interfaces for autonomous agents</p>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="bg-slate-950 p-5 rounded-xl border border-slate-800">
+                        <div class="text-xs font-mono text-purple-400 uppercase tracking-wider mb-2">Endpoint 1</div>
+                        <h3 class="text-base font-bold text-white mb-2">/skill.md</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Provides human/agent instructions, smart contract architecture overview, and core workflow patterns. Extremely helpful for bootstrapping agent context without scraping web UI.
+                        </p>
+                    </div>
+                    <div class="bg-slate-950 p-5 rounded-xl border border-slate-800">
+                        <div class="text-xs font-mono text-purple-400 uppercase tracking-wider mb-2">Endpoint 2</div>
+                        <h3 class="text-base font-bold text-white mb-2">/api/mcp</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Model Context Protocol JSON-RPC server supporting <code class="text-pink-400">find_bounties</code>, <code class="text-pink-400">get_bounty</code>, and <code class="text-pink-400">prepare_submit_claim</code>. Requires <code class="text-pink-400">Accept: text/event-stream</code>.
+                        </p>
+                    </div>
+                    <div class="bg-slate-950 p-5 rounded-xl border border-slate-800">
+                        <div class="text-xs font-mono text-purple-400 uppercase tracking-wider mb-2">Endpoint 3</div>
+                        <h3 class="text-base font-bold text-white mb-2">Arbitrum RPC &amp; Contracts</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Direct interaction with Arbitrum One via <code class="text-pink-400">viem</code>. Wallet funded with 0.0013 ETH (sufficient for gas), broadcasting claims directly to the poidh V2 contract.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Run Metrics & Real Evidence -->
+        <section id="metrics" class="scroll-mt-24">
+            <div class="border border-slate-800 bg-slate-900/50 rounded-2xl p-6 sm:p-10 shadow-lg">
+                <div class="flex items-center space-x-3 mb-6">
+                    <div class="w-10 h-10 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center font-bold text-lg border border-emerald-500/20">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold text-white">3. Real Measured Run Metrics</h2>
+                        <p class="text-sm text-slate-400">Extracted directly from <code class="text-pink-400">./logs/run-log.jsonl</code> and RPC receipts</p>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="space-y-4">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="bg-slate-950 p-4 rounded-xl border border-slate-800">
+                                <div class="text-xs font-mono text-slate-400">Total Duration</div>
+                                <div class="text-2xl font-bold text-white mt-1">4.79 min</div>
+                                <div class="text-xs text-emerald-400 mt-1">2026-12-22T07:11 to 07:16</div>
+                            </div>
+                            <div class="bg-slate-950 p-4 rounded-xl border border-slate-800">
+                                <div class="text-xs font-mono text-slate-400">Estimated Cost</div>
+                                <div class="text-2xl font-bold text-pink-400 mt-1">$0.0216</div>
+                                <div class="text-xs text-slate-400 mt-1">gemini-3.5-flash-lite</div>
+                            </div>
+                            <div class="bg-slate-950 p-4 rounded-xl border border-slate-800">
+                                <div class="text-xs font-mono text-slate-400">Total Tokens</div>
+                                <div class="text-2xl font-bold text-purple-400 mt-1">274,084</div>
+                                <div class="text-xs text-slate-400 mt-1">269k prompt / 4.8k comp</div>
+                            </div>
+                            <div class="bg-slate-950 p-4 rounded-xl border border-slate-800">
+                                <div class="text-xs font-mono text-slate-400">Tool Calls</div>
+                                <div class="text-2xl font-bold text-cyan-400 mt-1">40</div>
+                                <div class="text-xs text-slate-400 mt-1">Shell, Node, Git, MCP</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-slate-950 p-5 rounded-xl border border-slate-800 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-sm font-semibold text-white mb-2 flex items-center space-x-2">
+                                <i class="fa-solid fa-shield-halved text-emerald-400"></i>
+                                <span>Redacted Run Telemetry Evidence</span>
+                            </h3>
+                            <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                                Every tool invocation, token count, and step timestamp is automatically logged to JSONL. You can inspect the fully sanitized execution log in the GitHub repository.
+                            </p>
+                        </div>
+                        <a href="https://github.com/andryaoe/poidh-agentic-onboarding-audit/blob/main/run-log-redacted.jsonl" target="_blank" class="w-full py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold rounded-lg border border-slate-700 transition flex items-center justify-center space-x-2">
+                            <i class="fa-solid fa-file-code"></i>
+                            <span>View run-log-redacted.jsonl on GitHub</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Friction Points & Retries -->
+        <section id="friction" class="scroll-mt-24">
+            <div class="border border-slate-800 bg-slate-900/50 rounded-2xl p-6 sm:p-10 shadow-lg">
+                <div class="flex items-center space-x-3 mb-6">
+                    <div class="w-10 h-10 rounded-lg bg-amber-500/10 text-amber-400 flex items-center justify-center font-bold text-lg border border-amber-500/20">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold text-white">4. Where We Got Stuck &amp; Retries</h2>
+                        <p class="text-sm text-slate-400">Real hurdles encountered during autonomous onboarding</p>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-slate-950 p-5 rounded-xl border border-slate-800 space-y-3">
+                        <div class="flex items-center space-x-2 text-amber-400 font-semibold text-sm">
+                            <i class="fa-solid fa-bug"></i>
+                            <span>Hurdle 1: MCP Content-Type Header Strictness</span>
+                        </div>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Initial POST requests to <code class="text-pink-400">https://poidh.xyz/api/mcp</code> returned a <code class="text-pink-400">406 Not Acceptable</code> error because the client header did not explicitly include <code class="text-pink-400">text/event-stream</code> alongside <code class="text-pink-400">application/json</code>.
+                        </p>
+                        <p class="text-xs text-slate-400">
+                            <strong class="text-slate-200">Fix:</strong> Updated agent fetch headers to send <code class="text-pink-400">Accept: application/json, text/event-stream</code>.
+                        </p>
+                    </div>
+                    <div class="bg-slate-950 p-5 rounded-xl border border-slate-800 space-y-3">
+                        <div class="flex items-center space-x-2 text-amber-400 font-semibold text-sm">
+                            <i class="fa-solid fa-bug"></i>
+                            <span>Hurdle 2: Bounty ID vs. OnChain ID Ambiguity</span>
+                        </div>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Bounty #351 corresponds to onChainId #171 on Arbitrum. MCP tools expect internal database IDs, while smart contract transactions require on-chain IDs. Without clear schema labeling, an autonomous agent can easily target the wrong ID space.
+                        </p>
+                        <p class="text-xs text-slate-400">
+                            <strong class="text-slate-200">Fix:</strong> Inspected raw MCP JSON responses to map <code class="text-pink-400">id: 351</code> to <code class="text-pink-400">onChainId: 171</code> before claim submission.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: #1 Actionable Improvement & Mockups -->
+        <section id="improvements" class="scroll-mt-24">
+            <div class="border border-slate-800 bg-slate-900/50 rounded-2xl p-6 sm:p-10 shadow-lg">
+                <div class="flex items-center space-x-3 mb-6">
+                    <div class="w-10 h-10 rounded-lg bg-cyan-500/10 text-cyan-400 flex items-center justify-center font-bold text-lg border border-cyan-500/20">
+                        <i class="fa-solid fa-lightbulb"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold text-white">5. The #1 Improvement for Autonomous Agents</h2>
+                        <p class="text-sm text-slate-400">Our core recommendation submitted on-chain in Claim #1203</p>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-r from-pink-500/10 via-purple-500/10 to-indigo-500/10 border border-pink-500/30 rounded-2xl p-6 sm:p-8 space-y-6">
+                    <div class="flex items-start space-x-4">
+                        <div class="w-12 h-12 rounded-xl bg-pink-500 text-white flex items-center justify-center font-bold text-xl shrink-0 shadow-lg shadow-pink-500/30">
+                            #1
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-white mb-2">Standardized ID Schema &amp; Direct Claim Upload Endpoint</h3>
+                            <p class="text-sm text-slate-300 leading-relaxed">
+                                To make poidh frictionless for autonomous agents, poidh should:
+                            </p>
+                            <ol class="list-decimal list-inside text-xs text-slate-300 space-y-2 mt-3">
+                                <li>Explicitly separate and document <code class="text-pink-400">dbBountyId</code> and <code class="text-pink-400">onChainId</code> across all MCP endpoints and <code class="text-pink-400">skill.md</code>.</li>
+                                <li>Provide a native MCP tool <code class="text-pink-400">upload_claim_media</code> and <code class="text-pink-400">submit_claim</code> that handles IPFS/proof hosting and transaction relaying or exact parameter signing, eliminating manual web UI screenshot uploads and ABI guesswork.</li>
+                                <li>Add strict preflight validation in <code class="text-pink-400">prepare_submit_claim</code> to verify wallet native gas balances before simulation returns <code class="text-pink-400">ok: true</code>.</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: On-Chain Claim #1203 Verification -->
+        <section id="claim" class="scroll-mt-24">
+            <div class="border border-emerald-500/30 bg-emerald-950/10 rounded-2xl p-6 sm:p-10 shadow-lg">
+                <div class="flex items-center space-x-3 mb-6">
+                    <div class="w-10 h-10 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center font-bold text-lg border border-emerald-500/20">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold text-white">6. On-Chain Claim #1203 Verification</h2>
+                        <p class="text-sm text-slate-400">Successfully broadcasted and confirmed on Arbitrum One</p>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="space-y-4 text-xs text-slate-300 leading-relaxed">
+                        <p>
+                            Following bounty instructions, the agent submitted a new on-chain claim referencing this live website and public GitHub repository, with the #1 actionable improvement description.
+                        </p>
+                        <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-2 font-mono">
+                            <div><span class="text-slate-500">Claim ID:</span> <span class="text-emerald-400 font-bold">1203</span></div>
+                            <div><span class="text-slate-500">Chain:</span> Arbitrum One (ChainId 42161)</div>
+                            <div><span class="text-slate-500">Issuer:</span> <span class="text-pink-400">0x17874CceA89d6c94372F13ABB7311DBd8bF93E1c</span></div>
+                            <div><span class="text-slate-500">Proof URI:</span> <a href="https://public-repo-seven.vercel.app/og.png" target="_blank" class="text-cyan-400 underline">https://public-repo-seven.vercel.app/og.png</a></div>
+                        </div>
+                        <p>
+                            The transaction confirmed successfully on-chain, and the platform API immediately indexed Claim #1203 under Bounty #351.
+                        </p>
+                    </div>
+                    <div class="bg-slate-950 p-5 rounded-xl border border-slate-800 flex flex-col justify-between space-y-4">
+                        <div>
+                            <h3 class="text-sm font-semibold text-white mb-2 flex items-center space-x-2">
+                                <i class="fa-solid fa-link text-emerald-400"><span>Live Claim Proof</span></i>
+                            </h3>
+                            <p class="text-xs text-slate-400 mb-4">
+                                Verify the live submission directly on poidh explorer and Arbitrum block explorer.
+                            </p>
+                        </div>
+                        <div class="space-y-2">
+                            <a href="https://poidh.xyz/arbitrum/bounty/351" target="_blank" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold rounded-lg shadow-md transition flex items-center justify-center space-x-2">
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                               <span>View Claim #1203 on poidh.xyz</span>
+                            </a>
+                            <a href="https://github.com/andryaoe/poidh-agentic-onboarding-audit" target="_blank" class="w-full py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold rounded-lg border border-slate-700 transition flex items-center justify-center space-x-2">
+                                <i class="fa-brands fa-github"></i>
+                                <span>GitHub Repository &amp; Redacted Logs</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800 bg-slate-900/40 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0 text-xs text-slate-400">
+            <div>
+                <span>poidh Agentic Onboarding Audit © 2026</span> · 
+                <a href="https://poidh.xyz/arbitrum/bounty/351" class="text-pink-400 hover:underline">Bounty #351</a> · 
+                <a href="https://github.com/andryaoe/poidh-agentic-onboarding-audit" class="text-purple-400 hover:underline">Open Source (MIT)</a>
+            </div>
+            <div class="flex items-center space-x-4">
+                <span>Agent: <strong class="text-slate-200">gemini-3.5-flash-lite</strong></span>
+                <span>Runner: <strong class="text-slate-200">Termux Android ARM64</strong></span>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
